@@ -1,6 +1,8 @@
 package xpc
 
 import (
+	"bytes"
+	r "reflect"
 	"testing"
 )
 
@@ -23,7 +25,7 @@ func TestConvertUUID(t *testing.T) {
 
 	uuid2 := CheckUUID(t, v)
 
-	if uuid != uuid2 {
+	if !bytes.Equal(uuid, uuid2) {
 		t.Errorf("expected %#v got %#v\n", uuid, uuid2)
 	}
 }
@@ -66,7 +68,7 @@ func TestConvertSliceUUID(t *testing.T) {
 			uuid1 := CheckUUID(t, arr[i])
 			uuid2 := CheckUUID(t, arr2[i])
 
-			if uuid1 != uuid2 {
+			if !bytes.Equal(uuid1, uuid2) {
 				t.Errorf("expected array[%d]: %#v got %#v\n", i, arr[i], arr2[i])
 			}
 		}
@@ -74,7 +76,7 @@ func TestConvertSliceUUID(t *testing.T) {
 }
 
 func TestConvertMap(t *testing.T) {
-	d := dict{
+	d := Dict{
 		"number": int64(42),
 		"text":   "hello gopher",
 		"uuid":   MakeUUID("aabbccddeeff00112233445566778899"),
@@ -85,16 +87,16 @@ func TestConvertMap(t *testing.T) {
 
 	xpc_release(xv)
 
-	if d2, ok := v.(dict); !ok {
+	if d2, ok := v.(Dict); !ok {
 		t.Errorf("not a map: %#v", v)
 	} else if len(d) != len(d2) {
 		t.Errorf("expected %#v got %#v\n", d, d2)
 	} else {
 		fail := false
 
-		for k, v := range d {
-			if v != d2[k] {
-				t.Logf("expected map[%s]: %#v got %#v\n", k, v, d2[k])
+		for k, val := range d {
+			if !r.DeepEqual(val, d2[k]) {
+				t.Logf("expected map[%s]: %#v got %#v\n", k, val, d2[k])
 				fail = true
 			}
 		}

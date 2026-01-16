@@ -136,6 +136,24 @@ const (
 	LERemoteConnectionParameterRequest             = 0x06 // LE Remote Connection Parameter Request
 )
 
+func (c LEEventCode) String() string {
+	switch c {
+	case LEConnectionComplete:
+		return "LE Connection Complete"
+	case LEAdvertisingReport:
+		return "LE Advertising Report"
+	case LEConnectionUpdateComplete:
+		return "LE Connection Update Complete"
+	case LEReadRemoteUsedFeaturesComplete:
+		return "LE Read Remote Used Features Complete"
+	case LELTKRequest:
+		return "LE LTK Request"
+	case LERemoteConnectionParameterRequest:
+		return "LE Remote Connection Parameter Request"
+	}
+	return "Unknown LE Event"
+}
+
 type EventHeader struct {
 	code int
 	plen uint8
